@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h2>عهدة جديدة</h2><form method="post"><input type="hidden" name="csrf" value="{{ csrf() }}"><label>الاسم</label><input name="person" required>
+<label>المبلغ</label><input name="amount" inputmode="decimal" required><label>المصدر</label><select name="source_type"><option value="bank">بنك</option><option value="sales_cash">كاش مبيعات</option><option value="personal">شخصي</option></select>
+<p><button class="btn">إنشاء</button></p></form></div>
+<div class="card"><h2>العهد</h2><div class="wrap"><table><tr><th>الاسم</th><th>المبلغ</th><th>المصروف</th><th>المتبقي</th><th>الرابط (سري)</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.person }}</td><td>{{ '%.2f'|format(r.amount) }}</td><td>{{ '%.2f'|format(r.spent) }}</td><td>{{ '%.2f'|format(r.amount - r.spent) }}</td><td><code>/c/{{ r.token }}</code></td>
+<td>{% if not r.settled %}<form method="post" action="/advances/{{ r.id }}/settle"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="btn">تسوية</button></form>{% else %}مُسوّاة{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">لا توجد عهد.</td></tr>{% endfor %}</table></div></div>{% endblock %}

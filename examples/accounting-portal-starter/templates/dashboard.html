@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h2>الملخص</h2><p>إجمالي المصاريف (الأصول فقط، بلا التفاصيل): <b>{{ '%.2f'|format(total) }}</b> ر.س.</p>
+{% if no_doc %}<p>⚠ {{ no_doc }} مصروف بلا مستند.</p>{% endif %}{% if open_adv %}<p>⚠ {{ open_adv }} عهدة مفتوحة.</p>{% endif %}</div>
+<div class="card"><h3>آخر النشاط</h3><div class="wrap"><table><tr><th>من</th><th>الإجراء</th><th>التفاصيل</th></tr>
+{% for r in recent %}<tr><td>{{ r.actor }}</td><td>{{ r.action }}</td><td>{{ r.detail }}</td></tr>{% else %}<tr><td colspan="3" class="muted">لا نشاط بعد.</td></tr>{% endfor %}</table></div></div>{% endblock %}

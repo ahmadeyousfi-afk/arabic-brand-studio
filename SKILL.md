@@ -27,6 +27,9 @@ A router plus hard-won rules. Read this file, then **only the one reference the 
 | Agent team design: roles, quality gate, council, escalation | `refs/agent-org.md` |
 | Large coding/project tasks: plan, cheap builders, checks | `refs/task-routing.md` |
 | Saudi e-invoice QR, receipt scanning, invoice rules | `refs/einvoice-ksa.md` |
+| Build an internal web portal (Flask+Postgres, roles by link, backups, deploy) | `refs/web-portal-builder.md` (+ `examples/accounting-portal-starter/`) |
+| Build/run an online store (Zid-style): catalogue, SEO, legal pages, launch | `refs/store-building.md` |
+| Accounting web app: events, cash advances, inventory, reconciliation pipeline | `refs/accounting-web-app.md` |
 
 ## Scripts (`scripts/`)
 Run Python with `PYTHONUTF8=1` (Arabic output). Needs `ffmpeg`; some need `faster-whisper`, `librosa`, `edge-tts`.

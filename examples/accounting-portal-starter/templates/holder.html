@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h2>عهدة {{ a.person }}</h2><p>المتبقي: <b>{{ '%.2f'|format(remaining) }}</b> ر.س. من {{ '%.2f'|format(a.amount) }}</p>
+{% if not a.settled %}<form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{ csrf() }}"><label>المبلغ</label><input name="amount" inputmode="decimal" required>
+<label>التاريخ</label><input type="date" name="day" value="{{ today }}"><label>التصنيف</label><select name="category">{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select>
+<label>الوصف</label><input name="description"><label>صورة الفاتورة</label><input type="file" name="doc" accept="image/*,.pdf"><p><button class="btn">تسجيل</button></p></form>{% else %}<p>العهدة مُسوّاة ولا يمكن التعديل.</p>{% endif %}</div>
+<div class="card"><div class="wrap"><table><tr><th>التاريخ</th><th>المبلغ</th><th>التصنيف</th><th>الوصف</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.day }}</td><td>{{ '%.2f'|format(r.amount) }}</td><td>{{ r.category }}</td><td>{{ r.description }}</td><td>
+{% if not a.settled %}<form method="post" action="/c/{{ a.token }}/delete/{{ r.id }}" onsubmit="return confirm('حذف هذا المصروف؟')"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="btn danger">حذف</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">لا مصاريف بعد.</td></tr>{% endfor %}</table></div></div>{% endblock %}

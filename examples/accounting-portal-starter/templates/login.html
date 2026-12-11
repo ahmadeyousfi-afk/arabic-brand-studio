@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}<div class="card"><h2>دخول الإدارة</h2><form method="post"><input type="hidden" name="csrf" value="{{ csrf() }}">
+<label>كلمة المرور</label><input type="password" name="password" required><p><button class="btn">دخول</button></p></form></div>{% endblock %}

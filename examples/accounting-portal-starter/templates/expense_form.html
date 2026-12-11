@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<div class="card"><h2>إضافة مصروف</h2><form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{ csrf() }}">
+<label>المبلغ</label><input name="amount" inputmode="decimal" required><label>التاريخ</label><input type="date" name="day" value="{{ today }}">
+<label>التصنيف</label><select name="category">{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select>
+<label>القسم</label><input name="section" value="general"><label>الوصف</label><input name="description">
+<label>تفصيل لمصروف رقم (اختياري، لا يُحتسب مرتين)</label><input name="parent_id" inputmode="numeric"><label>المستند</label><input type="file" name="doc">
+<p><button class="btn">حفظ</button></p></form></div>{% endblock %}

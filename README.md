@@ -20,6 +20,9 @@ Copy this folder to `~/.claude/skills/arabic-brand-studio/` (Windows: `%USERPROF
 | `refs/authenticity-first.md` | Method for culturally authentic design |
 | `refs/bookkeeping-principles.md` | Source-of-truth rules for receipts, chats and statements |
 | `refs/agent-economy.md` | Model tiering and when *not* to spawn agents |
+| `refs/web-portal-builder.md` | Flask+Postgres portal: roles by capability link, migrations, backups, deploy checklist, fast data entry |
+| `refs/store-building.md` | Online store setup, multilingual catalogue pitfalls, free-plan SEO, legal pages, launch checklist |
+| `refs/accounting-web-app.md` | Screens, financial rules and reconciliation pipeline for an events/advances/inventory business |
 | `refs/self-improve.md`, `refs/lessons-template.md` | Propose→try→compose, lessons log, delivery gates |
 | `refs/safety-gates.md` | What always needs explicit approval |
 | `refs/blender-by-code.md`, `refs/explainer-video-pipeline.md` | Layer-by-layer Blender scenes and the full code-built explainer pipeline (+ runnable example) |

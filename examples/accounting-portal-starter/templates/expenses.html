@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h2>المصاريف {% if sec %}— {{ sec }}{% endif %}</h2><p>الإجمالي: <b>{{ '%.2f'|format(t['all']) }}</b> ر.س. <span class="muted">(تُعدّ الصفوف الأصلية فقط)</span></p>
+<ul>{% for k,v in t.items() if k!='all' %}<li>{{ k }}: {{ '%.2f'|format(v) }}</li>{% endfor %}</ul>
+<div class="wrap"><table><tr><th>التاريخ</th><th>المبلغ</th><th>التصنيف</th><th>الوصف</th><th>القسم</th><th>مستند</th></tr>
+{% for r in rows %}<tr><td>{{ r.day }}</td><td>{{ '%.2f'|format(r.amount) }}</td><td>{{ r.category }}</td><td>{{ r.description }}{% if r.parent_id %} <span class="muted">(تفصيل #{{ r.parent_id }})</span>{% endif %}</td>
+<td><a href="?section={{ r.section }}">{{ r.section }}</a></td><td>{% if r.doc %}<a href="/doc/{{ r.doc }}">عرض</a>{% else %}—{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">لا توجد مصاريف بعد.</td></tr>{% endfor %}</table></div></div>{% endblock %}
