@@ -28,3 +28,18 @@ The viral "Claude built this street in Blender, layer by layer" format works bec
 
 ## Related
 `scripts/blender_bottle.py` (studio perfume bottle: glass, cap, label texture, droplets, golden side light), `scripts/lux25d.py` (2.5D push-in from a photo), `refs/explainer-video-pipeline.md`.
+
+## Level 2: realism that actually reads (street-v3, `examples/code-built-explainer/street-v3/`)
+The stylised city looked "like a game prototype". What moved it toward real, still 100% procedural and fast on a GTX 1660 (≈1 s/frame at 720p, ≈2–3 s at 1080×1920 in EEVEE Next):
+- **Change the camera, not just the assets.** A low (1.9 m) forward dolly down a street canyon beats a top-down grid. Telephoto at the start (lens 150) → wide (24) while moving is a dolly-zoom that sells scale.
+- **Wet asphalt:** roughness ≈ 0.08 + `scene.eevee.use_raytracing = True` (screen-space) gives real reflections of lamps and props for almost free.
+- **Backlight:** a low sun at the end of the street + a bounded fog box (Volume Scatter, density ≈ 0.012, anisotropy 0.55) = god-rays. An *unbounded* world volume blacks out the sky; a bounded cube doesn't.
+- **Real-dimension meshes:** build buildings with `bmesh` at true size (not object scale) so procedural window grids in `Object` coordinates have metre units. Per-window randomness = `White Noise` on the *floored* cell coordinates (a continuous Noise gives ugly blobs).
+- **Cheap detail that reads as real:** balconies, shopfront bands, rooftop boxes, catenary power lines (poly curves with bevel), 14 lamp poles with real point lights, parked cars with taillights, 400 rain streaks as thin emissive cylinders animated modulo time.
+- **Animate with a `frame_change_pre` handler**, not thousands of keyframes: `bpy.app.handlers.frame_change_pre.append(lambda scn: frame(scn.frame_current))`. Scene setup (~80 s for ~1500 `bpy.ops` calls) happens once; per-frame cost is only the render.
+- **Test many stills in one process** (`-- stills 3,8.5,15,21,28`) — never launch Blender per still.
+- Keep emissive props at strength ≈ 0.3–1.4 under the `Standard` view transform; higher blows to white.
+- Shadow pool: with 14 lights raise `scene.eevee.shadow_pool_size` (max `'1024'`) or cut light count.
+
+## Make objects react to the voice and the idea
+Concept-specific props beat generic pulsing. For ten skill areas the props were: film reels that spin faster with speech (reels) · equalizer bars driven by the envelope (voice) · swaying picture frames (images) · a 27-cube block that bursts apart with the voice plus an orbiting ring (Blender) · UI panels sliding in right→left with RTL arrows (design) · a QR block and a bouncing coin stack (e-invoice/accounting) · eight agents orbiting a node (agent team) · a liquid gauge that drains (cost control) · concentric sound rings (audio) · a shield with keyhole and an expanding dome (safety). Each prop pops in when its keyword is spoken (`pop(t)` with overshoot) and then pulses with `env(frame)`. Camera keyframes (`time → y`) are set so the camera is ~13 m before each prop at the moment it appears.
