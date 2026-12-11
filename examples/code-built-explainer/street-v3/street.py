@@ -271,7 +271,7 @@ def frame(f):
     lv = 1 - .82 * ss((t - T[7] - .4) / 3.0); liq.scale = (1, 1, max(lv, .02)); liq.location = (0, 0, 2.2 - 2.1 * (1 - lv))
     # 9 sound rings
     for k_, s_ in enumerate(srings):
-        u = ((t * .9 + k_ / 6) % 1.0); s_.scale = (.4 + u * 3.2 * (.6 + e), .4 + u * 3.2 * (.6 + e), .4 + u * 3.2 * (.6 + e)); s_.rotation_euler = (math.pi / 2, 0, 0)
+        u = ((t * .9 + k_ / 6) % 1.0); q_ = .3 + u * 1.7 * (.5 + .6 * e); s_.scale = (q_, q_, q_); s_.rotation_euler = (math.pi / 2, 0, 0)
     spk.scale = (1 + .35 * e,) * 3
     # 10 shield + dome
     shield.rotation_euler = (0, 0, math.sin(t * 1.2) * .25)
