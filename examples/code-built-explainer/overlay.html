@@ -1,0 +1,50 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:T;src:url(fonts/Tajawal-800.ttf);font-weight:800}
+@font-face{font-family:T;src:url(fonts/Tajawal-700.ttf);font-weight:700}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:T,sans-serif}
+.abs{position:absolute}
+#badge{left:50%;top:64px;transform:translateX(-50%);background:rgba(36,28,22,.88);color:#f6efe3;border-radius:60px;padding:14px 34px;font-size:34px;font-weight:700;direction:ltr;white-space:nowrap;letter-spacing:.5px}
+#badge b{color:#e0a15a}
+#bar{left:60px;right:60px;top:150px;height:12px;display:flex;gap:8px;direction:rtl}
+#bar i{flex:1;background:rgba(76,58,43,.22);border-radius:8px;overflow:hidden}
+#bar i u{display:block;height:100%;width:0;background:#8d482b;border-radius:8px}
+#cnt{right:64px;top:176px;font-size:30px;font-weight:700;color:#4c3a2b}
+#pill{left:50%;top:1560px;transform:translateX(-50%);min-width:640px;background:rgba(36,28,22,.92);color:#f6efe3;border-radius:70px;padding:22px 46px 22px 34px;display:flex;align-items:center;gap:26px;direction:rtl;white-space:nowrap;box-shadow:0 10px 30px rgba(60,40,20,.25)}
+#pill .n{width:78px;height:78px;border-radius:50%;background:#ad784e;color:#fff;font-size:44px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+#pill .t{font-size:56px;font-weight:800;line-height:1.1}
+#pill .f{font-size:26px;font-weight:700;color:#d9b379;direction:ltr;text-align:right;margin-top:6px;font-family:Consolas,monospace}
+#cap{left:60px;right:60px;top:1620px;text-align:center;font-size:62px;font-weight:800;color:#3a2317;line-height:1.35;text-shadow:0 2px 0 rgba(255,255,255,.55)}
+#cta{left:50%;top:1540px;transform:translateX(-50%);background:#8d482b;color:#fff;border-radius:80px;padding:26px 70px;font-size:76px;font-weight:800;white-space:nowrap;box-shadow:0 14px 34px rgba(80,40,20,.35)}
+#cta small{display:block;font-size:30px;font-weight:700;color:#f3d9b8;margin-top:4px;text-align:center}
+#hook{left:60px;right:60px;top:1500px;text-align:center;font-size:84px;font-weight:800;color:#3a2317;line-height:1.25}
+</style></head><body>
+<div id="badge" class="abs">Claude Code <b>×</b> Blender</div>
+<div id="bar" class="abs"></div><div id="cnt" class="abs"></div>
+<div id="pill" class="abs"><div class="n" id="pn"></div><div><div class="t" id="pt"></div><div class="f" id="pf"></div></div></div>
+<div id="cap" class="abs"></div><div id="cta" class="abs">علّق «مهارة»<small>ويصلك الرابط</small></div>
+<script>
+const T=[8.18,9.90,12.60,13.86,15.06,17.50,19.62,20.88];
+const L=[["ريلات المنتجات الفاخرة","luxury-reels.md"],["الصوت العربي بالأرقام","arabic-voice.md"],["صور المنتجات","ai-images.md"],["الموشن بالكود","motion-graphics.md"],["تصميم من اليمين لليسار","rtl-ui-design.md"],["محاسبة بلا عدّ مزدوج","bookkeeping-principles.md"],["ضبط الكلفة","agent-economy.md"],["بوابات الأمان","safety-gates.md"]];
+const CAP=[[0,2.6,"هلا والله! جرّبنا وغلطنا وتعلّمنا"],[2.62,6.4,"وطلعنا بمهارة كاملة لصناعة المحتوى بالعربي"],[6.44,8.1,"بنيناها طبقة فوق طبقة"],[22.0,25.4,"وكل قاعدة فيها وُلدت من خطأ حقيقي"]];
+const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const bar=document.getElementById('bar');L.forEach(()=>{const i=document.createElement('i');i.innerHTML='<u></u>';bar.appendChild(i)});
+const $=id=>document.getElementById(id), segs=[...bar.querySelectorAll('u')];
+const ss=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+window.ready=document.fonts.ready;
+window.seek=async t=>{
+  const inb=ss((t-6.2)/.5)*(1-ss((t-22.2)/.5));
+  $('bar').style.opacity=inb;$('cnt').style.opacity=inb;$('badge').style.opacity=1-ss((t-6.6)/.5)*0+0;
+  let k=-1;T.forEach((x,i)=>{if(t>=x-.05)k=i});
+  segs.forEach((u,i)=>u.style.width=(t>=T[i]-.05?100*ss((t-T[i]+.05)/.5):0)+'%');
+  $('cnt').textContent=k>=0?AR(k+1)+'/٨':'';
+  const pv=(k>=0&&t<22.0)?1:0;
+  if(k>=0){$('pn').textContent=AR(k+1);$('pt').textContent=L[k][0];$('pf').textContent=L[k][1];
+    const a=ss((t-T[k]+.05)/.35);$('pill').style.transform=`translateX(-50%) translateY(${(1-a)*34}px) scale(${.96+.04*a})`;}
+  $('pill').style.opacity=pv*(k>=0?Math.min(1,ss((t-T[k]+.05)/.3)+(k>0?1:0)):0);
+  const c=CAP.find(c=>t>=c[0]&&t<c[1]);$('cap').textContent=c?c[2]:'';
+  $('cap').style.opacity=c?ss((t-c[0])/.2)*(1-ss((t-c[1]+.15)/.15)):0;
+  const ct=ss((t-25.5)/.4);$('cta').style.opacity=ct;$('cta').style.transform=`translateX(-50%) scale(${.9+.1*ct+.02*Math.sin(t*7)*ct})`;
+  if(t>=25.5)$('cap').style.opacity=0;
+};
+seek(0);
+</script></body></html>

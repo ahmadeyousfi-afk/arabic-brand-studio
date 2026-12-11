@@ -22,6 +22,10 @@ Copy this folder to `~/.claude/skills/arabic-brand-studio/` (Windows: `%USERPROF
 | `refs/agent-economy.md` | Model tiering and when *not* to spawn agents |
 | `refs/self-improve.md`, `refs/lessons-template.md` | Propose→try→compose, lessons log, delivery gates |
 | `refs/safety-gates.md` | What always needs explicit approval |
+| `refs/blender-by-code.md`, `refs/explainer-video-pipeline.md` | Layer-by-layer Blender scenes and the full code-built explainer pipeline (+ runnable example) |
+| `refs/arabic-motion-rtl.md`, `refs/sound-for-video.md` | Arabic text in motion; sound design and mixing |
+| `refs/agent-org.md`, `refs/task-routing.md` | Agent team design; plan/build/verify routing |
+| `refs/einvoice-ksa.md` | Saudi e-invoice QR and receipt-scanning lessons |
 | `scripts/` | `build_reel.py`, `qa_reel.py`, `score.py`, `ear.py`, `listen_gemini.py`, `watch_gemini.py`, `vqa.py`, `contact_sheet.py` |
 
 ## Requirements

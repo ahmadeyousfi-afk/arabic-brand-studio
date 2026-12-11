@@ -20,6 +20,13 @@ A router plus hard-won rules. Read this file, then **only the one reference the 
 | Cost control: which model for which job, when NOT to spawn agents | `refs/agent-economy.md` |
 | Big or repeated task, delivery gates, lessons log | `refs/self-improve.md` |
 | Actions with outside effects (publish, send, pay, delete) | `refs/safety-gates.md` |
+| Build a 3D/Blender scene by code, "layer by layer" videos | `refs/blender-by-code.md` |
+| Full explainer video: voice → timeline → 3D → text layer → mix | `refs/explainer-video-pipeline.md` (+ `examples/code-built-explainer/`) |
+| Arabic text in motion graphics (RTL, shaping, pacing) | `refs/arabic-motion-rtl.md` |
+| Sound design, music bed, ducking, loudness | `refs/sound-for-video.md` |
+| Agent team design: roles, quality gate, council, escalation | `refs/agent-org.md` |
+| Large coding/project tasks: plan, cheap builders, checks | `refs/task-routing.md` |
+| Saudi e-invoice QR, receipt scanning, invoice rules | `refs/einvoice-ksa.md` |
 
 ## Scripts (`scripts/`)
 Run Python with `PYTHONUTF8=1` (Arabic output). Needs `ffmpeg`; some need `faster-whisper`, `librosa`, `edge-tts`.
@@ -33,6 +40,14 @@ Run Python with `PYTHONUTF8=1` (Arabic output). Needs `ffmpeg`; some need `faste
 | `listen_gemini.py file.wav "lines"` | Asks a multimodal model to judge tone and pronunciation line by line. Needs `GEMINI_API_KEY` in the environment. |
 | `vqa.py "text" out.mp3` | Draft TTS variants ranked by Whisper match (drafts only; robotic). |
 | `contact_sheet.py frames_dir out.png [cols]` | Contact sheet of stills for visual review. |
+| `word_times.py voice.wav words.json` | Whisper word timestamps to sync visuals to spoken keywords. |
+| `voice_envelope.py voice.wav env.json` | Per-frame voice loudness to drive a mouth, pulse or glow. |
+| `watch_gemini.py reel.mp4 [ref.mp4]` | Multimodal critic: timestamped notes + score, or `--vs A B`. |
+| `beatgrid.py song.wav` | BPM, beats, downbeats, energy per bar. |
+| `popcheck.py video.mp4` | Finds single-frame pops/jumps. |
+| `render.py page.html --stills t1,t2` | Renders a `seek(t)` HTML composition to stills/video with a local Edge. |
+| `blender_bottle.py` · `lux25d.py` | Studio perfume-bottle render in Blender · 2.5D push-in from a photo. |
+| `zatca_qr.py "<base64>"` | Decode a Saudi e-invoice QR. |
 
 ## Core principles (apply everywhere)
 1. **Measure, don't claim.** You cannot hear or see taste. Report what was measured (LUFS, Whisper score, frame sheet) and say plainly what was not checked. The owner decides beauty and sound.
