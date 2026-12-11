@@ -21,3 +21,10 @@ Everything is reproducible; nothing is hand-keyed. Full working example: `exampl
 
 ## Instagram-specific
 9:16, 1080×1920, 24 fps, ≤ 30 s for the hook format; keep everything inside the safe zone (nothing in top 12%/bottom 20% that matters); a clear CTA in the last 3–4 s ("comment WORD and I'll send the link" — only promise a link that exists).
+
+## Cutting a long explainer into parts: verify the audio, not just the picture
+A series cut from one master (part 1/2/3 + hook variants) shipped with the narration **shifted ~6 s** from the picture, even though loudness (-14 LUFS), peaks and frames all passed QA. Cause: the single big `filter_complex` (video overlay + `atrim` + mix) produced a different audio offset than the same audio chain run alone. Fix and rule:
+1. **Pre-cut the audio in its own ffmpeg step** (`atrim` + loudness chain → wav), then `-map 0:v -map 1:a -c:v copy` onto the finished picture. Never trust audio cut inside the video graph.
+2. **Verify every cut with a word-level transcript:** transcribe each output (faster-whisper, pass a numpy array if the `av` decoder complains) and check the first and last spoken words against the script. Level/peak checks cannot catch a sync shift.
+3. The start-of-clip white flash becomes the default Instagram cover. Pick another frame as cover, or drop the flash.
+4. In Instagram's web composer the "sound" switch is ON by default (RTL: knob on the left). Don't touch it; confirm after posting that the reel page shows "original audio".
